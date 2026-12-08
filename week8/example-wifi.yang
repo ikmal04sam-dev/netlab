@@ -1,0 +1,78 @@
+module example-wifi {
+  yang-version 1.1;
+  namespace "urn:example:wifi";
+  prefix wf;
+
+  import example-vlans {
+    prefix vl;
+  }
+
+  organization "WIC2005 Lab";
+  description "Wi-Fi networks mapped onto VLANs from example-vlans.";
+
+  revision 2026-11-28 {
+    description "Initial Step 5 Wi-Fi model.";
+  }
+
+  container wifi {
+    list network {
+      key "ssid";
+
+      leaf ssid {
+        type string {
+          length "1..32";
+        }
+        description "Wi-Fi network SSID (1 to 32 characters).";
+      }
+
+      leaf vlan {
+        type leafref {
+          path "/vl:vlans/vl:vlan/vl:id";
+        }
+        mandatory true;
+        description "VLAN ID referencing an existing VLAN in example-vlans.";
+      }
+
+      leaf security {
+        type enumeration {
+          enum open;
+          enum wpa2-personal;
+          enum wpa3-personal;
+        }
+        default wpa3-personal;
+        description "Wi-Fi security mode.";
+      }
+
+      leaf passphrase {
+        type string {
+          length "8..63";
+        }
+        when "../security != 'open'";
+        mandatory true;
+        description "Pre-shared key required unless security is open.";
+      }
+
+      leaf-list bands {
+        type enumeration {
+          enum "2.4";
+          enum "5";
+          enum "6";
+        }
+        min-elements 1;
+        description "Supported Wi-Fi frequency bands in GHz.";
+      }
+
+      leaf hidden {
+        type boolean;
+        default false;
+        description "Whether the SSID is hidden.";
+      }
+
+      leaf clients {
+        type uint32;
+        config false;
+        description "Number of currently connected client devices.";
+      }
+    }
+  }
+}

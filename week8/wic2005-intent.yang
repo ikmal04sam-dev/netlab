@@ -1,0 +1,110 @@
+module wic2005-intent {
+  yang-version 1.1;
+  namespace "urn:example:wic2005-intent";
+  prefix intent;
+
+  import ietf-inet-types {
+    prefix inet;
+  }
+
+  organization "WIC2005";
+  description "YANG schema for network intent VLANs and ACL rules.";
+
+  revision 2026-11-28 {
+    description "Initial revision enforcing G1 intent rules.";
+  }
+
+  container vlans {
+    description "VLAN definitions for network intent.";
+
+    list vlan {
+      key "id";
+      min-elements 6;
+      description "At least 6 VLANs with unique IDs from 2 to 4094.";
+
+      leaf id {
+        type uint16 {
+          range "2..4094";
+        }
+        description "VLAN ID (2 to 4094; VLAN 1 belongs to the API).";
+      }
+
+      leaf name {
+        type string {
+          pattern "[A-Za-z0-9_-]{1,32}";
+        }
+        mandatory true;
+        description "VLAN name: 1 to 32 characters (letters, digits, '-' or '_').";
+      }
+    }
+  }
+
+  container acl {
+    description "ACL policy entries for network intent.";
+
+    must "count(entry[action='permit']) >= 1" {
+      error-message "ACL must contain at least one permit entry.";
+    }
+    must "count(entry[action='deny']) >= 1" {
+      error-message "ACL must contain at least one deny entry.";
+    }
+    must "count(entry[port]) >= 1" {
+      error-message "ACL must contain at least one entry with a port.";
+    }
+
+    list entry {
+      key "description";
+      min-elements 4;
+      description "At least 4 ACL entries, each with a unique description.";
+
+      leaf description {
+        type string {
+          length "1..128";
+        }
+        description "Mandatory unique description identifying this ACL entry.";
+      }
+
+      leaf action {
+        type enumeration {
+          enum permit;
+          enum deny;
+        }
+        mandatory true;
+        description "Whether traffic is permitted or denied.";
+      }
+
+      leaf protocol {
+        type enumeration {
+          enum tcp;
+          enum udp;
+          enum icmp;
+          enum any;
+        }
+        default any;
+        description "Protocol match (tcp, udp, icmp, or any; defaults to any).";
+      }
+
+      leaf src-prefix {
+        type inet:ipv4-prefix {
+          pattern "10\\.7\\..*";
+        }
+        mandatory true;
+        description "Source IPv4 prefix (with /length) inside the owner's 10.NN.0.0/16 block.";
+      }
+
+      leaf dst-prefix {
+        type inet:ipv4-prefix {
+          pattern "10\\.7\\..*";
+        }
+        mandatory true;
+        description "Destination IPv4 prefix (with /length) inside the owner's 10.NN.0.0/16 block.";
+      }
+
+      leaf port {
+        type inet:port-number;
+        when "../protocol = 'tcp' or ../protocol = 'udp'";
+        description "Port number (1..65535), allowed only when protocol is tcp or udp.";
+      }
+    }
+  }
+}
