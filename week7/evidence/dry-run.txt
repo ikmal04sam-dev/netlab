@@ -1,0 +1,23 @@
+$ python labapi.py --id 1761 --port 56754
+Lab API for student …1761: 261 devices on 10.61.0.0/16, tokens last 600s, 5 requests/s per token. Listening on port 56754.
+
+$ python sync.py intent.yaml --dry-run
+Plan: 11 change(s)
+  PUT /api/v1/vlans/10: Rename VLAN 10 (users -> student-workstations)
+  PUT /api/v1/vlans/20: Rename VLAN 20 (servers -> teaching-services)
+  PUT /api/v1/vlans/31: Create VLAN 31 (guest-wifi)
+  PUT /api/v1/vlans/44: Create VLAN 44 (lab-instruments)
+  PUT /api/v1/vlans/57: Create VLAN 57 (infrastructure-admin)
+  PUT /api/v1/vlans/68: Create VLAN 68 (monitoring)
+  DELETE /api/v1/vlans/99: Delete VLAN 99 (old-guest)
+  POST /api/v1/acl/entries: Add ACL deny 10.61.31.0/24 -> 10.61.57.0/24 (any)
+  POST /api/v1/acl/entries: Add ACL permit 10.61.10.0/24 -> 10.61.20.0/24 (tcp/443)
+  POST /api/v1/acl/entries: Add ACL permit 10.61.44.0/24 -> 10.61.68.0/24 (udp/514)
+  POST /api/v1/acl/entries: Add ACL permit 10.61.57.0/24 -> 10.61.44.0/24 (icmp)
+Dry run complete. No configuration writes sent.
+
+GET /api/v1/lab/audit
+{
+  "writes": 0,
+  "items": []
+}

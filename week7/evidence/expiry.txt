@@ -1,0 +1,121 @@
+$ python labapi.py --id 1761 --token-ttl 3 --rate 2 --port 56800
+Lab API for student …1761: 261 devices on 10.61.0.0/16, tokens last 3s, 2 requests/s per token. Listening on port 56800.
+
+$ python sync.py intent.yaml
+Plan: 11 change(s)
+  PUT /api/v1/vlans/10: Rename VLAN 10 (users -> student-workstations)
+  PUT /api/v1/vlans/20: Rename VLAN 20 (servers -> teaching-services)
+  PUT /api/v1/vlans/31: Create VLAN 31 (guest-wifi)
+  PUT /api/v1/vlans/44: Create VLAN 44 (lab-instruments)
+  PUT /api/v1/vlans/57: Create VLAN 57 (infrastructure-admin)
+  PUT /api/v1/vlans/68: Create VLAN 68 (monitoring)
+  DELETE /api/v1/vlans/99: Delete VLAN 99 (old-guest)
+  POST /api/v1/acl/entries: Add ACL deny 10.61.31.0/24 -> 10.61.57.0/24 (any)
+  POST /api/v1/acl/entries: Add ACL permit 10.61.10.0/24 -> 10.61.20.0/24 (tcp/443)
+  POST /api/v1/acl/entries: Add ACL permit 10.61.44.0/24 -> 10.61.68.0/24 (udp/514)
+  POST /api/v1/acl/entries: Add ACL permit 10.61.57.0/24 -> 10.61.44.0/24 (icmp)
+PUT /api/v1/vlans/10: HTTP 429, retrying in 1.00s
+PUT /api/v1/vlans/31: HTTP 429, retrying in 1.00s
+PUT /api/v1/vlans/57: HTTP 429, retrying in 1.00s
+PUT /api/v1/vlans/57: HTTP 401, logging in again
+DELETE /api/v1/vlans/99: HTTP 429, retrying in 1.00s
+POST /api/v1/acl/entries: HTTP 429, retrying in 1.00s
+POST /api/v1/acl/entries: HTTP 429, retrying in 1.00s
+POST /api/v1/acl/entries: HTTP 401, logging in again
+GET /api/v1/acl/entries: HTTP 429, retrying in 1.00s
+Verified: API matches intent (6 managed VLANs and 4 ACL entries).
+
+GET /api/v1/lab/audit
+{
+  "writes": 11,
+  "items": [
+    {
+      "seq": 1,
+      "time": "09:36:13",
+      "method": "PUT",
+      "path": "/api/v1/vlans/10",
+      "status": 200,
+      "change": "set VLAN 10 student-workstations"
+    },
+    {
+      "seq": 2,
+      "time": "09:36:13",
+      "method": "PUT",
+      "path": "/api/v1/vlans/20",
+      "status": 200,
+      "change": "set VLAN 20 teaching-services"
+    },
+    {
+      "seq": 3,
+      "time": "09:36:14",
+      "method": "PUT",
+      "path": "/api/v1/vlans/31",
+      "status": 201,
+      "change": "created VLAN 31 guest-wifi"
+    },
+    {
+      "seq": 4,
+      "time": "09:36:14",
+      "method": "PUT",
+      "path": "/api/v1/vlans/44",
+      "status": 201,
+      "change": "created VLAN 44 lab-instruments"
+    },
+    {
+      "seq": 5,
+      "time": "09:36:15",
+      "method": "PUT",
+      "path": "/api/v1/vlans/57",
+      "status": 201,
+      "change": "created VLAN 57 infrastructure-admin"
+    },
+    {
+      "seq": 6,
+      "time": "09:36:15",
+      "method": "PUT",
+      "path": "/api/v1/vlans/68",
+      "status": 201,
+      "change": "created VLAN 68 monitoring"
+    },
+    {
+      "seq": 7,
+      "time": "09:36:16",
+      "method": "DELETE",
+      "path": "/api/v1/vlans/99",
+      "status": 204,
+      "change": "deleted VLAN 99"
+    },
+    {
+      "seq": 8,
+      "time": "09:36:16",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 1: deny 10.61.31.0/24 → 10.61.57.0/24 any"
+    },
+    {
+      "seq": 9,
+      "time": "09:36:17",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 2: permit 10.61.10.0/24 → 10.61.20.0/24 tcp/443"
+    },
+    {
+      "seq": 10,
+      "time": "09:36:17",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 3: permit 10.61.44.0/24 → 10.61.68.0/24 udp/514"
+    },
+    {
+      "seq": 11,
+      "time": "09:36:18",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 4: permit 10.61.57.0/24 → 10.61.44.0/24 icmp"
+    }
+  ]
+}

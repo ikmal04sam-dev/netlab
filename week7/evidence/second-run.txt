@@ -1,0 +1,104 @@
+Same API process and chaos settings as apply.txt.
+Audit count after apply: 11
+
+$ python sync.py intent.yaml
+GET /api/v1/vlans: HTTP 503, retrying in 1.00s
+Plan: 0 change(s)
+Verified: API matches intent (6 managed VLANs and 4 ACL entries).
+
+GET /api/v1/lab/audit
+{
+  "writes": 11,
+  "items": [
+    {
+      "seq": 1,
+      "time": "09:36:00",
+      "method": "PUT",
+      "path": "/api/v1/vlans/10",
+      "status": 200,
+      "change": "set VLAN 10 student-workstations"
+    },
+    {
+      "seq": 2,
+      "time": "09:36:00",
+      "method": "PUT",
+      "path": "/api/v1/vlans/20",
+      "status": 200,
+      "change": "set VLAN 20 teaching-services"
+    },
+    {
+      "seq": 3,
+      "time": "09:36:02",
+      "method": "PUT",
+      "path": "/api/v1/vlans/31",
+      "status": 201,
+      "change": "created VLAN 31 guest-wifi"
+    },
+    {
+      "seq": 4,
+      "time": "09:36:02",
+      "method": "PUT",
+      "path": "/api/v1/vlans/44",
+      "status": 201,
+      "change": "created VLAN 44 lab-instruments"
+    },
+    {
+      "seq": 5,
+      "time": "09:36:03",
+      "method": "PUT",
+      "path": "/api/v1/vlans/57",
+      "status": 201,
+      "change": "created VLAN 57 infrastructure-admin"
+    },
+    {
+      "seq": 6,
+      "time": "09:36:05",
+      "method": "PUT",
+      "path": "/api/v1/vlans/68",
+      "status": 201,
+      "change": "created VLAN 68 monitoring"
+    },
+    {
+      "seq": 7,
+      "time": "09:36:05",
+      "method": "DELETE",
+      "path": "/api/v1/vlans/99",
+      "status": 204,
+      "change": "deleted VLAN 99"
+    },
+    {
+      "seq": 8,
+      "time": "09:36:05",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 1: deny 10.61.31.0/24 → 10.61.57.0/24 any"
+    },
+    {
+      "seq": 9,
+      "time": "09:36:05",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 2: permit 10.61.10.0/24 → 10.61.20.0/24 tcp/443"
+    },
+    {
+      "seq": 10,
+      "time": "09:36:05",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 3: permit 10.61.44.0/24 → 10.61.68.0/24 udp/514"
+    },
+    {
+      "seq": 11,
+      "time": "09:36:06",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 4: permit 10.61.57.0/24 → 10.61.44.0/24 icmp"
+    }
+  ]
+}
+
+Audit unchanged. New writes: 0
