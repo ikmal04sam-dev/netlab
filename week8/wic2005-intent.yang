@@ -1,3 +1,4 @@
+
 module wic2005-intent {
   yang-version 1.1;
   namespace "urn:example:wic2005-intent";
