@@ -1,0 +1,10 @@
+ok    bad-acl-description.yaml                      Duplicate instance of "entry". (/wic2005-intent:acl/entry[description='guest-wifi-block-ad
+ok    bad-acl-prefix.yaml                           Unsatisfied pattern - "10.62.31.0/24" does not conform to "10\.61\..*/(1[6-9]|2[0-9]|3[0-2
+ok    bad-no-deny.yaml                              ACL must contain at least one deny entry. (/wic2005-intent:acl)
+ok    bad-port-on-icmp.yaml                         When condition "../protocol = 'tcp' or ../protocol = 'udp'" not satisfied. (/wic2005-inten
+ok    bad-port-zero.yaml                            Unsatisfied range - value "0" is out of the allowed range. (/wic2005-intent:acl/entry/port
+ok    bad-vlan-4095.yaml                            Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:vlans/vlan/
+ok    bad-vlan-count.yaml                           Too few "vlan" instances. (/wic2005-intent:vlans/vlan[id='68'])
+ok    bad-vlan-name.yaml                            Unsatisfied pattern - "student workstations" does not conform to "[A-Za-z0-9_-]{1,32}". (/
+ok    good.yaml                                     
+All tests behaved as expected.
