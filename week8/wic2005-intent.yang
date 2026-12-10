@@ -111,13 +111,13 @@ module wic2005-intent {
         }
         when "../protocol = 'tcp' or ../protocol = 'udp'";
         description "Port number (1..65535), allowed only when protocol is tcp or udp.";
+      }
 
-        leaf log {
+      leaf log {
         type boolean;
         default false;
         description "Whether to log traffic matching this ACL entry.";
         }
-      }
     }
   }
 }

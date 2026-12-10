@@ -1,0 +1,6 @@
+Compatible revision
+COMPATIBLE
+
+Breaking scratch revision
+scratch/wic2005-intent.yang:116: error: the mandatory node log is illegally added
+Exit status: 1
