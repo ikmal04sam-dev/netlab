@@ -11,6 +11,10 @@ module wic2005-intent {
   organization "WIC2005";
   description "YANG schema for network intent VLANs and ACL rules.";
 
+  revision 2026-12-10 {
+  description "Add an optional ACL logging flag.";
+}
+
   revision 2026-11-28 {
     description "Initial revision enforcing G1 intent rules.";
   }
@@ -107,6 +111,12 @@ module wic2005-intent {
         }
         when "../protocol = 'tcp' or ../protocol = 'udp'";
         description "Port number (1..65535), allowed only when protocol is tcp or udp.";
+
+        leaf log {
+        type boolean;
+        default false;
+        description "Whether to log traffic matching this ACL entry.";
+        }
       }
     }
   }
