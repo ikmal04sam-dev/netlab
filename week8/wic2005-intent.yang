@@ -60,7 +60,7 @@ module wic2005-intent {
 
       leaf description {
         type string {
-          length "1..128";
+          length "1..max";
         }
         description "Mandatory unique description identifying this ACL entry.";
       }
@@ -87,22 +87,24 @@ module wic2005-intent {
 
       leaf src-prefix {
         type inet:ipv4-prefix {
-          pattern "10\\.7\\..*";
+          pattern "10\\.61\\..*/(1[6-9]|2[0-9]|3[0-2])";
         }
         mandatory true;
-        description "Source IPv4 prefix (with /length) inside the owner's 10.NN.0.0/16 block.";
+        description "Source IPv4 prefix within 10.61.0.0/16.";
       }
 
       leaf dst-prefix {
         type inet:ipv4-prefix {
-          pattern "10\\.7\\..*";
+          pattern "10\\.61\\..*/(1[6-9]|2[0-9]|3[0-2])";
         }
         mandatory true;
-        description "Destination IPv4 prefix (with /length) inside the owner's 10.NN.0.0/16 block.";
+        description "Destination IPv4 prefix within 10.61.0.0/16.";
       }
 
       leaf port {
-        type inet:port-number;
+        type inet:port-number {
+          range "1..65535";
+        }
         when "../protocol = 'tcp' or ../protocol = 'udp'";
         description "Port number (1..65535), allowed only when protocol is tcp or udp.";
       }
