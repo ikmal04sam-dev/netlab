@@ -1,0 +1,37 @@
+student_id_last4: "1761"
+
+vlans:
+  - id: 10
+    name: student-workstations
+  - id: 20
+    name: teaching-services
+  - id: 44
+    name: lab-instruments
+  - id: 57
+    name: infrastructure-admin
+  - id: 68
+    name: monitoring
+
+acl:
+  - action: deny
+    src: 10.61.31.0/24
+    dst: 10.61.57.0/24
+    protocol: any
+    description: guest-wifi-block-admin
+  - action: permit
+    src: 10.61.10.0/24
+    dst: 10.61.20.0/24
+    protocol: tcp
+    port: 443
+    description: workstations-to-teaching-https
+  - action: permit
+    src: 10.61.44.0/24
+    dst: 10.61.68.0/24
+    protocol: udp
+    port: 514
+    description: instruments-to-monitoring-syslog
+  - action: permit
+    src: 10.61.57.0/24
+    dst: 10.61.44.0/24
+    protocol: icmp
+    description: admin-to-instruments-diagnostics
